@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QIT SOLUTIONS | Job Card Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>💻 QIT SOLUTIONS</h1>
+    </header>
+
+    <main>
+        <section id="new-job-card">
+            <h2>➕ Enter New Job Card</h2>
+            <form id="job-card-form">
+                <fieldset>
+                    <legend>Customer and Device Details</legend>
+                    
+                    <div class="form-group">
+                        <label for="jobIdManual">Job ID (Manual Entry - Optional):</label>
+                        <input type="text" id="jobIdManual" placeholder="Leave blank to auto-generate (e.g., JOB-1234)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerName">Customer Name:</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Number (WhatsApp No.):</label>
+                        <input type="tel" id="contactNumber" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerSelfie">Customer Selfie Photo (Optional):</label>
+                        <input type="file" id="customerSelfie" accept="image/*">
+                        <div id="selfiePreview" class="photo-preview empty"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deviceType">Device Type:</label>
+                        <select id="deviceType" required>
+                            <option value="">-- Select Type --</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="Desktop">Desktop</option>
+                            <option value="Printer">Printer</option>
+                            <option value="Monitor">Monitor</option>
+                            <option value="Mobile">Mobile/Tablet</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deviceModel">Device (Make/Model):</label>
+                        <input type="text" id="deviceModel" placeholder="e.g.: Dell Latitude 5420">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="serialNumber">Serial Number (S/N):</label>
+                        <input type="text" id="serialNumber">
+                    </div>
+
+                    <div class="form-group accessories-group">
+                        <label>Accessories Provided (Received with Device):</label>
+                        <div class="checkbox-options">
+                            <input type="checkbox" id="acc_charger" name="accessory" value="Charger"> <label for="acc_charger">Charger</label><br>
+                            <input type="checkbox" id="acc_bag" name="accessory" value="Bag"> <label for="acc_bag">Bag</label><br>
+                            <input type="checkbox" id="acc_mouse" name="accessory" value="Mouse"> <label for="acc_mouse">Mouse</label><br>
+                            <input type="checkbox" id="acc_keyboard" name="accessory" value="Keyboard"> <label for="acc_keyboard">External Keyboard</label>
+                        </div>
+                        <input type="text" id="acc_other" placeholder="Other accessories (comma separated)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="devicePhoto">Device Photo Upload (Multiple photos allowed):</label>
+                        <input type="file" id="devicePhoto" accept="image/*" multiple>
+                        <div id="devicePhotoPreview" class="photo-preview empty"></div>
+                    </div>
+                </fieldset>
+                
+                <fieldset>
+                    <legend>Service Details</legend>
+                    
+                    <div class="form-group">
+                        <label for="technician">Assigned To (Technician Name):</label>
+                        <input type="text" id="technician" placeholder="e.g., Ramesh or Self">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reportedIssue">Reported Issue:</label>
+                        <textarea id="reportedIssue" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Current Status:</label>
+                        <select id="status">
+                            <option value="pending">Pending</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="ready">Ready for Pickup</option>
+                            <option value="delivered">Delivered</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="estimatedCost">Estimated Cost (₹):</label>
+                        <input type="number" id="estimatedCost" value="0">
+                    </div>
+                </fieldset>
+                
+                <button type="submit">💾 Save Job Card</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section id="job-card-list">
+            <h2>📋 All Job Cards</h2>
+            
+            <div class="form-group" style="max-width: 400px; margin-bottom: 20px;">
+                <label for="job-search">Search by Job ID or Contact Number:</label>
+                <input type="text" id="job-search" placeholder="Enter Job ID or 10 digit number">
+            </div>
+            
+            <table id="job-cards-table">
+                <thead>
+                    <tr>
+                        <th>Photo</th> 
+                        <th>Job ID</th>
+                        <th>Customer Name</th>
+                        <th>Device Type</th> 
+                        <th>Device Model</th>
+                        <th>Reported Issue</th>
+                        <th>Device Photo</th>
+                        <th>Assigned To</th> 
+                        <th>Accessories</th> 
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                        <th>Delete</th> 
+                    </tr>
+                </thead>
+                <tbody id="job-cards-tbody">
+                    <tr>
+                        <td colspan="13" style="text-align: center;">No job cards recorded yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 QIT SOLUTIONS</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
